@@ -101,7 +101,7 @@ def bharat_v19_unified_assistant(message: str, conversation_history=None) -> dic
     if lower.startswith("/calc "):
         try: return {"success": True, "module": "calculator", "response": f"Result: {_safe_calc656(text[6:].strip())}"}
         except Exception as exc: return {"success": False, "module": "calculator", "response": f"Calculation error: {exc}"}
-    if lower == "/clear": return {"success": True, "module": "session", "response": "Conversation cleared. Start a new message to continue."
+    if lower == "/clear": return {"success": True, "module": "session", "response": "Conversation cleared. Start a new message to continue."}
     memory = _retrieve(_read_records(MEMORY_PATH), text, ("question", "topic", "answer"), 5)
     knowledge = _retrieve(_read_records(KNOWLEDGE_PATH), text, ("topic", "information"), 5)
     prompt = PERSONALITY
